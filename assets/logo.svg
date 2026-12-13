@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="240" viewBox="0 0 820 240">
+<rect width="820" height="240" fill="#f6efdd"/>
+<line x1="0" y1="240" x2="240" y2="0" stroke="#c9b896" stroke-width="1" stroke-dasharray="7 5"/>
+<line x1="820" y1="240" x2="580" y2="0" stroke="#c9b896" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+<!-- tsuru de origami em facetas planas, com vincos -->
+<g stroke="#4a4038" stroke-width="2" stroke-linejoin="round">
+<polygon points="120,150 210,70 250,150" fill="#e8b34b"/>
+<polygon points="250,150 210,70 300,150" fill="#f3e3c2"/>
+<polygon points="120,150 250,150 185,195" fill="#7fa6c9"/>
+<polygon points="250,150 300,150 185,195" fill="#fdf8ea"/>
+<polygon points="210,70 250,150 238,58" fill="#b3402e"/>
+<polygon points="238,58 262,44 250,150" fill="#fdf8ea"/>
+<polygon points="120,150 84,178 185,195" fill="#f3e3c2"/>
+</g>
+<g stroke="#b3402e" stroke-width="1.6" stroke-dasharray="7 5">
+<line x1="120" y1="150" x2="300" y2="150"/>
+</g>
+<g stroke="#2e5aa8" stroke-width="1.6" stroke-dasharray="12 4 2 4">
+<line x1="210" y1="70" x2="185" y2="195"/>
+</g>
+<text x="340" y="108" font-family="Georgia, serif" font-size="52" fill="#33302b">ARA 377</text>
+<text x="342" y="146" font-family="Georgia, serif" font-size="24" fill="#6b5f4c">teoria dos politopos em Lean 4</text>
+<text x="342" y="180" font-family="Georgia, serif" font-size="19" font-style="italic" fill="#b3402e">Dobrar o papel, contar as faces</text>
+</svg>
