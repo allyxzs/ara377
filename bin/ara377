@@ -1,0 +1,50 @@
+#!/bin/sh
+# Lançador do ARA 377 — Teoria dos politopos em Lean 4.
+# Acha o Lake em $LAKE, ~/lean-ara377/bin (elan local, sem instalar
+# nada no sistema), ~/.elan/bin ou no PATH. Compila com `lake build`
+# na primeira execução (executável em .lake/build/bin/ara377).
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+cd "$DIR" || exit 1
+if [ -z "${PATH:-}" ]; then
+  PATH="/usr/local/bin:/usr/bin:/bin"
+  export PATH
+fi
+if [ -z "${HOME:-}" ]; then
+  HOME=$(getent passwd "$(id -u)" 2>/dev/null | cut -d: -f6)
+  export HOME
+fi
+LAKE_BIN=""
+if [ -n "${LAKE:-}" ] && [ -x "$LAKE" ]; then
+  LAKE_BIN="$LAKE"
+elif [ -x "$HOME/lean-ara377/bin/lake" ]; then
+  LAKE_BIN="$HOME/lean-ara377/bin/lake"
+  ELAN_HOME="$HOME/lean-ara377"
+  export ELAN_HOME
+elif [ -x "$HOME/.elan/bin/lake" ]; then
+  LAKE_BIN="$HOME/.elan/bin/lake"
+elif command -v lake >/dev/null 2>&1; then
+  LAKE_BIN="lake"
+fi
+EXE=.lake/build/bin/ara377
+precisa_compilar=0
+if [ ! -x "$EXE" ]; then
+  precisa_compilar=1
+elif [ src/Main.lean -nt "$EXE" ] || [ src/Politopos.lean -nt "$EXE" ] || \
+     [ lakefile.lean -nt "$EXE" ]; then
+  precisa_compilar=1
+fi
+if [ "$precisa_compilar" -eq 1 ]; then
+  if [ -z "$LAKE_BIN" ]; then
+    echo "Erro: Lake/Lean 4 não encontrado (procurei \$LAKE, ~/lean-ara377/bin, ~/.elan/bin e PATH)." >&2
+    echo "Instale com elan: https://lean-lang.org/install/" >&2
+    exit 1
+  fi
+  LOG=$(mktemp "${TMPDIR:-/tmp}/ara377-build.XXXXXX")
+  if ! "$LAKE_BIN" build >"$LOG" 2>&1; then
+    cat "$LOG" >&2
+    rm -f "$LOG"
+    exit 1
+  fi
+  rm -f "$LOG"
+fi
+exec "./$EXE" "$@"
