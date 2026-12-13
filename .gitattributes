@@ -1,0 +1,2 @@
+*.lean linguist-detectable=true linguist-language=Lean
+assets/*.svg linguist-detectable=false
